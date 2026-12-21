@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Newsletter</title>
+  <link rel="stylesheet" href="/css/event.css">
+</head>
+<body>
+  <main class="wrap" style="padding:64px 20px;max-width:720px">
+    <h1 style="font-size:3rem" id="h">Newsletter</h1>
+    <p id="p"></p>
+    <script>
+      const m = { confirmed: ["Bestätigt!", "Du bist jetzt im Newsletter. Wir melden uns, wenn es was Neues gibt."],
+                  unsubscribed: ["Abgemeldet", "Du bekommst keine Newsletter mehr von uns."],
+                  error: ["Hmm …", "Der Link ist ungültig oder abgelaufen."] }[new URLSearchParams(location.search).get("s")] || ["Newsletter", ""];
+      document.getElementById("h").textContent = m[0]; document.getElementById("p").textContent = m[1];
+    </script>
+    <p style="margin-top:40px"><a href="/">← zurück</a></p>
+  </main>
+</body>
+</html>

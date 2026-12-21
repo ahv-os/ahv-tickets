@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tickets</title>
+  <meta name="theme-color" content="#070708">
+  <link rel="stylesheet" href="/css/event.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker" id="genre"></div>
+      <h1 id="name">…</h1>
+      <div class="meta" id="when"></div>
+      <div class="meta" id="where"></div>
+      <div class="countdown" id="countdown" aria-label="Countdown"></div>
+      <a class="btn" href="#tickets">Tickets sichern</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="lineup-sec">
+      <h2>Line-up</h2>
+      <ul class="lineup" id="lineup"></ul>
+    </section>
+
+    <section id="tickets">
+      <h2>Tickets</h2>
+      <div id="cancelled" class="notice" hidden>Zahlung abgebrochen – deine Auswahl ist nicht verloren, du kannst es einfach nochmal versuchen.</div>
+      <div class="tickets" id="types"></div>
+      <form class="buy" id="buy" novalidate>
+        <input type="text" name="name" placeholder="Vor- und Nachname" autocomplete="name" required>
+        <input type="email" name="email" placeholder="E-Mail (dorthin kommen die Tickets)" autocomplete="email" required>
+        <label class="check"><input type="checkbox" name="newsletter"><span>Ja, ich möchte den Newsletter mit Event-News erhalten (jederzeit abbestellbar, Bestätigung per Mail).</span></label>
+        <label class="check"><input type="checkbox" name="agb" required><span>Ich akzeptiere die <a href="/agb.html" target="_blank">AGB</a> und habe die <a href="/datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen.</span></label>
+        <div class="total"><span>Gesamt</span><span id="total">0,00 €</span></div>
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn" id="pay" disabled>Zahlungspflichtig bestellen</button>
+        <div class="meta center" style="font-size:.85rem">Sichere Zahlung über Stripe · Apple Pay, Google Pay, Karte, PayPal</div>
+      </form>
+    </section>
+
+    <section id="location">
+      <h2>Location</h2>
+      <p class="meta" id="venue"></p>
+    </section>
+
+    <section id="partners-sec" hidden>
+      <h2>Partner</h2>
+      <div class="partners" id="partners"></div>
+    </section>
+
+    <section id="newsletter">
+      <h2>Newsletter</h2>
+      <p class="meta">Keine Line-up-News und Ticketphasen mehr verpassen.</p>
+      <form class="nl" id="nl">
+        <input type="email" name="email" placeholder="deine@mail.de" required>
+        <button class="btn">Eintragen</button>
+      </form>
+      <p class="meta" id="nl-msg" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a href="/impressum.html">Impressum</a><a href="/agb.html">AGB</a><a href="/datenschutz.html">Datenschutz</a>
+    <div id="org" style="margin-top:8px"></div>
+  </footer>
+
+  <script type="module" src="/js/event.js"></script>
+</body>
+</html>

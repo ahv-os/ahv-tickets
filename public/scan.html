@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Einlass">
+  <meta name="theme-color" content="#000000">
+  <title>Einlass-Scanner</title>
+  <link rel="stylesheet" href="/css/admin.css">
+  <style>
+    body { background: #000; color: #fff; }
+    header { background: #111; border-color: #222; color: #fff; }
+    header a, button.link { color: #fff; }
+    .login { color: #18181b; }
+    #cam { position: relative; max-width: 520px; margin: 0 auto; }
+    video { width: 100%; border-radius: 16px; background: #111; display: block; }
+    #frame { position: absolute; inset: 15%; border: 3px solid rgba(255,255,255,.7); border-radius: 16px; pointer-events: none; }
+    #result { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; font-size: 2rem; font-weight: 800; padding: 24px; }
+    #result small { font-size: 1.1rem; font-weight: 400; margin-top: 8px; }
+    #result.ok { background: #16a34a; }
+    #result.bad { background: #dc2626; }
+    #result.warn { background: #ea580c; }
+    .stats { text-align: center; font-size: 1.2rem; margin: 16px; font-variant-numeric: tabular-nums; }
+    form.manual { display: flex; gap: 8px; max-width: 520px; margin: 16px auto; padding: 0 16px; }
+    form.manual input { margin: 0; }
+    #start { display: block; margin: 40px auto; font-size: 1.2rem; padding: 16px 32px; background: #E8467C; border: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <b>Einlass</b>
+    <select id="event" aria-label="Event"></select>
+    <span class="spacer"></span>
+    <button id="logout" class="link">Abmelden</button>
+  </header>
+  <main>
+    <div id="login" class="card login" hidden></div>
+    <div id="app" hidden>
+      <div class="stats" id="stats"></div>
+      <button id="start">Kamera starten</button>
+      <div id="cam" hidden><video id="video" playsinline muted></video><div id="frame"></div></div>
+      <form class="manual" id="manual"><input name="code" placeholder="Code manuell eingeben" autocomplete="off"><button>Prüfen</button></form>
+    </div>
+    <div id="result" hidden></div>
+  </main>
+  <script src="/vendor/supabase.js"></script>
+  <script src="/vendor/jsQR.js"></script>
+  <script type="module" src="/js/scan.js"></script>
+</body>
+</html>

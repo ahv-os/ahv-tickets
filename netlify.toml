@@ -1,0 +1,47 @@
+[build]
+  publish = "public"
+  # Browser-Bibliotheken selbst hosten (keine Fremd-CDNs, DSGVO)
+  command = "mkdir -p public/vendor && cp node_modules/@supabase/supabase-js/dist/umd/supabase.js node_modules/jsqr/dist/jsQR.js public/vendor/"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Startseite -> erstes Event (später: Event-Übersicht)
+[[redirects]]
+  from = "/"
+  to = "/e/jail-and-sensory"
+  status = 302
+
+[[redirects]]
+  from = "/e/*"
+  to = "/event.html"
+  status = 200
+
+[[redirects]]
+  from = "/t/*"
+  to = "/ticket.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/ticket.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Referrer-Policy = "no-referrer"
+
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/scan.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"

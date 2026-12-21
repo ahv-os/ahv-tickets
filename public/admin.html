@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Tix Admin">
+  <title>AHV Tickets – Admin</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <header>
+    <b>AHV Tickets</b>
+    <select id="event" aria-label="Event"></select>
+    <span class="spacer"></span>
+    <a href="/scan.html">Scanner</a>
+    <button id="logout" class="link">Abmelden</button>
+  </header>
+  <main>
+    <div id="login" class="card login" hidden></div>
+    <div id="app" hidden>
+      <div class="tiles">
+        <div class="tile"><small>Tickets verkauft</small><b id="k-sold">–</b><span id="k-cap"></span></div>
+        <div class="tile"><small>Umsatz (brutto)</small><b id="k-rev">–</b></div>
+        <div class="tile"><small>Eingecheckt</small><b id="k-in">–</b><span id="k-inp"></span></div>
+        <div class="tile"><small>Newsletter bestätigt</small><b id="k-nl">–</b></div>
+      </div>
+
+      <div class="card">
+        <h2>Kategorien</h2>
+        <table><thead><tr><th>Kategorie</th><th>Preis</th><th>Verkauft</th><th>Kontingent</th><th>Offen reserviert</th><th>Umsatz</th></tr></thead>
+        <tbody id="types"></tbody></table>
+      </div>
+
+      <div class="card">
+        <div class="row"><h2>Bestellungen</h2><span class="spacer"></span>
+          <button id="csv-tickets">CSV Tickets</button>
+          <button id="csv-orders">CSV Bestellungen</button>
+          <button id="csv-nl">CSV Newsletter</button></div>
+        <table><thead><tr><th>Datum</th><th>Name</th><th>E-Mail</th><th>Tickets</th><th>Betrag</th><th>Status</th></tr></thead>
+        <tbody id="orders"></tbody></table>
+      </div>
+    </div>
+  </main>
+  <script src="/vendor/supabase.js"></script>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

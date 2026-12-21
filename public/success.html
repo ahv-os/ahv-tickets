@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Danke!</title>
+  <link rel="stylesheet" href="/css/event.css">
+</head>
+<body>
+  <main class="wrap" style="padding:64px 20px;max-width:720px">
+    <h1 style="font-size:3rem">Danke!</h1>
+    <p>Deine Zahlung ist durch. Deine Tickets sind in wenigen Minuten in deinem Postfach (auch im Spam-Ordner schauen).</p>
+    <p class="meta">Keine Mail nach 15 Minuten? Schreib uns mit deiner Bestellnummer: <b id="o"></b></p>
+    <script>document.getElementById("o").textContent = new URLSearchParams(location.search).get("o") || "";</script>
+    <p style="margin-top:40px"><a href="/">← zurück</a></p>
+  </main>
+</body>
+</html>

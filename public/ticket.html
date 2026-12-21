@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mein Ticket">
+  <meta name="theme-color" content="#070708">
+  <title>Dein Ticket</title>
+  <link rel="stylesheet" href="/css/event.css">
+  <style>
+    .ticket { max-width: 380px; margin: 32px auto; background: #fff; color: #111; border-radius: 24px; overflow: hidden; }
+    .ticket .top { background: var(--pink); color: #fff; padding: 20px 24px; }
+    .ticket .top h1 { font-size: 2rem; margin: 0; }
+    .ticket .body { padding: 20px 24px; text-align: center; }
+    .ticket img { width: 100%; max-width: 300px; image-rendering: pixelated; }
+    .ticket .row { display: flex; justify-content: space-between; text-align: left; border-top: 1px dashed #ccc; padding-top: 12px; margin-top: 12px; font-size: .95rem; }
+    .ticket .row small { display: block; color: #777; text-transform: uppercase; font-size: .7rem; letter-spacing: .08em; }
+    .used { background: #111; color: #fff; border-radius: 10px; padding: 8px; margin-top: 12px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ticket" id="ticket"><div class="body">Lade Ticket …</div></div>
+    <p class="meta center" style="font-size:.85rem">Tipp: Seite zum Home-Bildschirm hinzufügen oder Screenshot machen.<br>Bildschirmhelligkeit am Einlass hochdrehen.</p>
+  </div>
+  <script type="module">
+    const token = location.pathname.split('/')[2];
+    const box = document.getElementById('ticket');
+    const fmt = (d, o) => new Date(d).toLocaleString('de-DE', { timeZone: 'Europe/Berlin', ...o });
+    const res = await fetch(`/api/ticket?t=${encodeURIComponent(token)}`);
+    if (!res.ok) { box.innerHTML = '<div class="body">Ticket nicht gefunden.</div>'; }
+    else {
+      const t = await res.json();
+      const e = t.event;
+      document.title = `Ticket – ${e.name}`;
+      const top = Object.assign(document.createElement('div'), { className: 'top' });
+      top.append(Object.assign(document.createElement('h1'), { textContent: e.name }), fmt(e.starts_at, { dateStyle: 'full' }));
+      const body = Object.assign(document.createElement('div'), { className: 'body' });
+      body.append(Object.assign(document.createElement('img'), { src: `/api/ticket?t=${token}&qr=1`, alt: 'QR-Code' }));
+      const row = (a, b) => { const d = document.createElement('div'); d.innerHTML = '<small></small><b></b>'; d.querySelector('small').textContent = a; d.querySelector('b').textContent = b; return d; };
+      const r1 = Object.assign(document.createElement('div'), { className: 'row' });
+      r1.append(row('Ticket', t.type), row('Name', t.holder_name || '–'));
+      const r2 = Object.assign(document.createElement('div'), { className: 'row' });
+      r2.append(row('Location', e.venue_name || ''), row('Einlass', e.doors_at ? fmt(e.doors_at, { hour: '2-digit', minute: '2-digit' }) + ' Uhr' : '–'));
+      body.append(r1, r2);
+      if (t.status !== 'valid') body.append(Object.assign(document.createElement('div'), { className: 'used', textContent: 'Ticket ungültig' }));
+      else if (t.checked_in_at) body.append(Object.assign(document.createElement('div'), { className: 'used', textContent: `Eingecheckt ${fmt(t.checked_in_at, { timeStyle: 'short' })} Uhr` }));
+      box.replaceChildren(top, body);
+    }
+  </script>
+</body>
+</html>
