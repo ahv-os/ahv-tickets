@@ -20,6 +20,8 @@
   <main>
     <div id="login" class="card login" hidden></div>
     <div id="app" hidden>
+      <nav class="tabs"><button data-tab="verkauf" class="on">Verkauf</button><button data-tab="planung">Planung</button></nav>
+      <div id="tab-verkauf">
       <div class="tiles">
         <div class="tile"><small>Tickets verkauft</small><b id="k-sold">–</b><span id="k-cap"></span></div>
         <div class="tile"><small>Umsatz (brutto)</small><b id="k-rev">–</b></div>
@@ -40,6 +42,46 @@
           <button id="csv-nl">CSV Newsletter</button></div>
         <table><thead><tr><th>Datum</th><th>Name</th><th>E-Mail</th><th>Tickets</th><th>Betrag</th><th>Status</th></tr></thead>
         <tbody id="orders"></tbody></table>
+      </div>
+      </div>
+
+      <div id="tab-planung" hidden>
+        <div class="tiles">
+          <div class="tile"><small>Plan-Umsatz (brutto)</small><b id="p-kpi-rev">–</b></div>
+          <div class="tile"><small>Kosten (Plan)</small><b id="p-kpi-cost">–</b></div>
+          <div class="tile"><small>Ergebnis (Plan)</small><b id="p-kpi-profit">–</b></div>
+          <div class="tile"><small>Break-even</small><b id="p-kpi-be">–</b><span id="p-kpi-be-sub"></span></div>
+        </div>
+        <p class="hint">Alles wird automatisch gespeichert. <span id="p-status"></span></p>
+
+        <div class="card">
+          <h2>Szenarien</h2>
+          <table><thead><tr><th></th><th>Tickets</th><th>Umsatz brutto</th><th>MwSt</th><th>Gebühren</th><th>Kosten</th><th>Ergebnis</th></tr></thead>
+          <tbody id="p-scen"></tbody></table>
+        </div>
+
+        <div class="card">
+          <h2>Kategorien</h2>
+          <table class="edit"><thead><tr><th>Kategorie</th><th>Preis (€)</th><th>Kontingent</th><th>Plan-Verkauf</th><th>Verkauft</th></tr></thead>
+          <tbody id="p-types"></tbody></table>
+          <p class="hint">Preis- und Kontingent-Änderungen gelten sofort auch im Verkauf. Bereits verkaufte Tickets behalten ihren Preis.</p>
+        </div>
+
+        <div class="card">
+          <div class="row"><h2>Kosten</h2><span class="spacer"></span><button id="p-add">+ Kosten</button></div>
+          <table class="edit"><thead><tr><th>Position</th><th>Art</th><th>Betrag</th><th></th></tr></thead>
+          <tbody id="p-costs"></tbody></table>
+        </div>
+
+        <div class="card">
+          <h2>Annahmen</h2>
+          <table class="edit"><tbody>
+            <tr><td>MwSt auf Tickets (%)</td><td id="p-vat"></td></tr>
+            <tr><td>Zahlungsgebühr online (%)</td><td id="p-feep"></td></tr>
+            <tr><td>Zahlungsgebühr online fix (€ pro Ticket)</td><td id="p-feef"></td></tr>
+          </tbody></table>
+          <p class="hint">MwSt-Satz bitte mit Steuerberater:in klären. Gebühren: aktuellen Stripe-Tarif eintragen. Abendkasse wird ohne Gebühr gerechnet.</p>
+        </div>
       </div>
     </div>
   </main>

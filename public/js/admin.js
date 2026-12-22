@@ -1,4 +1,5 @@
 import { sb, requireLogin, logout } from './auth.js';
+import { renderPlanung } from './planung.js';
 
 const $ = (id) => document.getElementById(id);
 const euro = (c) => (c / 100).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
@@ -7,9 +8,13 @@ const td = (...vals) => { const tr = document.createElement('tr'); for (const v 
 let data;
 
 $('logout').onclick = logout;
+document.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
+  for (const t of ['verkauf', 'planung']) $(`tab-${t}`).hidden = t !== b.dataset.tab;
+}));
 await requireLogin($('login'));
 
-const { data: events, error } = await sb.from('tix_events').select('id, name, starts_at, capacity, veranstalter_id').order('starts_at');
+const { data: events, error } = await sb.from('tix_events').select('id, name, starts_at, capacity, veranstalter_id, vat_rate, fee_percent, fee_fixed_cents').order('starts_at');
 if (error || !events.length) {
   $('login').hidden = false;
   $('login').textContent = 'Kein Zugriff: Dein Account ist noch keinem Veranstalter als Admin zugeordnet.';
@@ -54,6 +59,7 @@ async function load() {
       o.tix_order_items.map((i) => `${i.quantity}× ${typeName[i.ticket_type_id]}`).join(', '), euro(o.total_cents), st);
   }));
   data.typeName = typeName;
+  renderPlanung(ev, data.types, paid);
 }
 
 function csv(name, rows) {
