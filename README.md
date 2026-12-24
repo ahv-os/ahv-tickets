@@ -6,7 +6,7 @@ Eigenes Ticketsystem (mandantenfähig). Statische Seiten + Netlify Functions + S
 |---|---|
 | `/e/<slug>` | Event-Landingpage + Checkout |
 | `/t/<token>` | Ticket-Seite (QR, zum Home-Bildschirm) |
-| `/admin.html` | Dashboard (Login per 6-stelligem Code) |
+| `/admin.html` | Dashboard (Login per E-Mail-Code) |
 | `/scan.html` | Einlass-Scanner (Handy-Kamera) |
 | `/api/checkout` · `/api/stripe-webhook` · `/api/ticket` · `/api/newsletter` | Functions |
 
